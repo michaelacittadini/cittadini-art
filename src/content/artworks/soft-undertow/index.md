@@ -11,7 +11,7 @@ price: 3500
 images: ["./soft-undertow-1.jpg", "./album-interior-1.jpg", "./album-interior-2.jpg", "./album-interior-3.jpg", "./album-interior-4.jpg"]
 imageCaptions: ["Artwork", "Interior mockup", "Interior mockup", "Interior mockup"]
 featured: true
-order: 47
+order: 118
 ---
 
 This work explores invisible wave structures: the frequencies of sound, light, water, and energy that shape our physical world but remain unseen. I work in acrylic, ink, and spray paint on raw canvas, building translucent, layered gestures that move between emergence and dissolution.

@@ -9,6 +9,7 @@ series: "Resonance"
 status: available
 price: 3500
 images: ["./silent-echo-1.jpg"]
+order: 110
 ---
 
 What stays in the room after the sound is gone: layered, translucent marks moving between emergence and dissolution. Part of the Resonance series.

@@ -9,6 +9,7 @@ series: "Resonance"
 status: available
 price: 3500
 images: ["./soft-vibration-1.jpg"]
+order: 120
 ---
 
 A quiet frequency moving through pale veils of grey and peach, gathering into a slow spiral below. Part of the Resonance series.

@@ -8,7 +8,7 @@ heightIn: 49
 series: "Resonance"
 status: sold
 images: ["./the-wave-1.jpg"]
-order: 26
+order: 101
 instagram: "https://www.instagram.com/reel/DZQGLUtOs21/"
 ---
 

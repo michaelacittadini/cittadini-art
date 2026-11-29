@@ -9,6 +9,7 @@ series: "Resonance"
 status: available
 price: 3500
 images: ["./overtone-1.jpg"]
+order: 112
 ---
 
 The quieter frequencies that ride above the main note, made visible in veils of ink and spray paint on raw canvas. Part of the Resonance series.

@@ -9,6 +9,7 @@ series: "Resonance"
 status: available
 price: 3500
 images: ["./the-memory-of-light-1.jpg"]
+order: 108
 ---
 
 Layers of thinned colour settle like light remembered rather than seen. Part of the Resonance series, about the wave structures beneath sound, light and water.

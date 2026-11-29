@@ -9,6 +9,7 @@ series: "Resonance"
 status: available
 price: 7500
 images: ["./aperture-of-becoming-1.jpg", "./interior-1.jpg", "./interior-2.jpg", "./interior-3.jpg"]
+order: 107
 ---
 
 Part of my Resonance Series, exploring the unseen frequencies and forces that move through the world.
