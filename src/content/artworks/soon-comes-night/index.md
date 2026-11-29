@@ -5,10 +5,11 @@ medium: "Acrylic, Ink, Spray Paint on Unstretched Canvas "
 dimensions: "96 × 45 × 1.5 in"
 widthIn: 96
 heightIn: 45
+series: "Resonance"
 status: available
 price: 7500
 images: ["./soon-comes-night-1.jpg"]
-order: 25
+order: 104
 instagram: "https://www.instagram.com/p/DQ9xhKzjQb0/"
 ---
 

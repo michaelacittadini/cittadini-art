@@ -10,7 +10,7 @@ status: available
 price: 7500
 images: ["./deep-current-1.jpg", "./showroom.jpg", "./album-interior-1.jpg", "./album-interior-2.jpg", "./album-interior-3.jpg"]
 imageCaptions: ["Artwork", "Installed at the David Sutherland Showroom, Los Angeles", "Interior mockup", "Interior mockup", "Interior mockup"]
-order: 46
+order: 117
 instagram: "https://www.instagram.com/p/De0O9xemQvu/"
 ---
 

@@ -9,6 +9,7 @@ series: "Resonance"
 status: available
 price: 3500
 images: ["./standing-wave-1.jpg"]
+order: 105
 ---
 
 A cool vortex of blue and grey spins out into a wide, warm field, while the folds along the bottom edge ripple like a vibration held in place. Part of the Resonance series.
