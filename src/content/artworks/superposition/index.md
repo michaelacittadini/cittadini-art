@@ -9,6 +9,7 @@ series: "Interference"
 status: available
 price: 7500
 images: ["./superposition-1.jpg"]
+order: 100
 ---
 
 Warm and deep shapes laid one over another until a new form appears where they overlap. Part of the Interference series.
