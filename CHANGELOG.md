@@ -11,6 +11,8 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 - **MAJOR** (v0.x → v1.0.0): Misha approves the site as her official launch; later, a redesign or a change that breaks links.
 
 ## [Unreleased]
+### Removed
+- Two out-of-scale room mockups from *The Space Between* (painting shown far larger than 38 × 45 in).
 
 ## [v0.7.7] - 2026-11-29
 ### Added
