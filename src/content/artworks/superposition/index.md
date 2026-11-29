@@ -8,7 +8,8 @@ heightIn: 49
 series: "Interference"
 status: available
 price: 7500
-images: ["./superposition-1.jpg"]
+images: ["./superposition-1.jpg", "./interior-living-room.jpg", "./interior-salon.jpg", "./interior-lounge.jpg", "./interior-reading-corner.jpg", "./interior-gallery-wall.jpg", "./interior-stairway.jpg"]
+imageCaptions: ["Artwork", "Interior mockup — living room", "Interior mockup — salon", "Interior mockup — lounge", "Interior mockup — reading corner", "Interior mockup — gallery wall", "Interior mockup — stairway"]
 order: 100
 ---
 
