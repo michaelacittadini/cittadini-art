@@ -11,6 +11,8 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 - **MAJOR** (v0.x → v1.0.0): Misha approves the site as her official launch; later, a redesign or a change that breaks links.
 
 ## [Unreleased]
+### Fixed
+- Superposition: corrected size to 60 × 53 in (W × H).
 
 ## [v0.7.15] - 2026-11-30
 ### Fixed
