@@ -2,9 +2,9 @@
 title: "Superposition"
 year: 2026
 medium: "Acrylic, ink, spray paint on raw canvas"
-dimensions: "53 × 50 in"
-widthIn: 53
-heightIn: 50
+dimensions: "60 × 53 in"
+widthIn: 60
+heightIn: 53
 series: "Interference"
 status: available
 price: 7500
