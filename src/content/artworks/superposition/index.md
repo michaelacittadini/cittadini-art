@@ -1,7 +1,7 @@
 ---
 title: "Superposition"
 year: 2026
-medium: "Acrylic, ink, spray paint on raw canvas"
+medium: "Acrylic, ink, spray paint, collage on raw canvas"
 dimensions: "60 × 53 in"
 widthIn: 60
 heightIn: 53
