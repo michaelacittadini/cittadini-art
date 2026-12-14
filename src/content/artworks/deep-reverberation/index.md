@@ -10,6 +10,8 @@ status: available
 price: 3500
 images: ["./deep-reverberation-1.jpg"]
 order: 111
+location: "Prague"
+enquiryEmail: "tom@cermakeisenkraft.com"
 ---
 
 A single gesture echoes outward through translucent layers, each pass a little softer than the last. Part of the Resonance series.

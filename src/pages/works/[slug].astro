@@ -14,6 +14,7 @@ const { Content } = await render(work);
 const buy = site.commerce.stripePaymentLinks[work.id];
 const pickup = site.commerce.stripePickupLinks[work.id];
 const subject = encodeURIComponent(`Enquiry: ${d.title}`);
+const enquireTo = d.enquiryEmail ?? site.email;
 const alt = d.alt ?? `${d.title}${d.medium ? ', ' + d.medium : ''} by Misha Cittadini`;
 const desc = [d.title, d.year, d.medium, d.dimensions].filter(Boolean).join(', ') + ' — original artwork by Misha Cittadini.';
 const ld = { '@context': 'https://schema.org', '@type': 'VisualArtwork', name: d.title, creator: { '@type': 'Person', name: site.name }, dateCreated: d.year ? String(d.year) : undefined, artMedium: d.medium, width: d.widthIn ? { '@type': 'Distance', name: `${d.widthIn} in` } : undefined, height: d.heightIn ? { '@type': 'Distance', name: `${d.heightIn} in` } : undefined, url: new URL(Astro.url.pathname, Astro.site).href };
@@ -43,11 +44,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'VisualArtwork', name: d
               </span>
             </details>
           : d.status === 'available' && buy ? <a class="btn primary" href={buy}>Buy original</a>
-          : <a class="btn primary" href={`mailto:${site.email}?subject=${subject}`}>Enquire about this work</a>}
+          : <a class="btn primary" href={`mailto:${enquireTo}?subject=${subject}`}>Enquire about this work</a>}
       </div>
       {d.status === 'available' && (buy
         ? <p class="ship-note">{pickup ? <>Choose shipping or studio pickup after you click Buy. For shipping outside the US, please <a href={`mailto:${site.email}?subject=${subject}`}>enquire</a>.</> : <>Insured, professionally packed shipping within the US: {d.price && d.price <= 500 ? '$100' : '$150'}, added at checkout with California sales tax where it applies. For studio pickup in Sausalito or shipping outside the US, please <a href={`mailto:${site.email}?subject=${subject}`}>enquire</a>.</>}</p>
-        : <p class="ship-note">Free pickup at the studio in Sausalito. Shipping is quoted individually when you enquire: insured, professionally packed, worldwide.</p>)}
+        : d.location
+          ? <p class="ship-note">This painting is currently in {d.location}. Viewing and shipping are arranged when you enquire.</p>
+          : <p class="ship-note">Free pickup at the studio in Sausalito. Shipping is quoted individually when you enquire: insured, professionally packed, worldwide.</p>)}
       {d.instagram && <p><a href={d.instagram} rel="noopener">See on Instagram</a></p>}
       <nav aria-label="More works" class="meta">
         {prev && <a href={`/works/${prev.id}/`}>&larr; {prev.data.title}</a>} {prev && next && ' · '} {next && <a href={`/works/${next.id}/`}>{next.data.title} &rarr;</a>}
