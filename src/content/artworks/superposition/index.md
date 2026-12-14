@@ -12,6 +12,7 @@ images: ["./superposition-1.jpg", "./interior-living-room.jpg", "./interior-salo
 imageCaptions: ["Artwork", "Interior mockup — living room", "Interior mockup — salon", "Interior mockup — lounge", "Interior mockup — reading corner", "Interior mockup — gallery wall", "Interior mockup — stairway"]
 order: 100
 location: "Prague"
+gallery: "Čermák Eisenkraft Gallery"
 enquiryEmail: "tom@cermakeisenkraft.com"
 ---
 

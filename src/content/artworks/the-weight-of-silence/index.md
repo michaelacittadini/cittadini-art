@@ -12,6 +12,7 @@ images: ["./the-weight-of-silence-1.jpg", "./album-interior-1.jpg", "./album-int
 imageCaptions: ["Artwork", "Interior mockup", "Interior mockup", "Interior mockup"]
 order: 109
 location: "Prague"
+gallery: "Čermák Eisenkraft Gallery"
 enquiryEmail: "tom@cermakeisenkraft.com"
 ---
 
