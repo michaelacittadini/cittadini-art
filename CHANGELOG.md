@@ -12,6 +12,9 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 
 ## [Unreleased]
 
+### Changed
+- Stripe scripts (server tooling, no change to the site): read the Stripe key from 1Password through op-misha when it is not in the environment. The key no longer lives in the server's .env file.
+
 ## [v0.7.17] - 2026-12-13
 ### Fixed
 - Superposition: medium now includes collage (acrylic, ink, spray paint, collage on raw canvas).
