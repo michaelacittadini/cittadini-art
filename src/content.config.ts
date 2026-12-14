@@ -22,6 +22,10 @@ const artworks = defineCollection({
       featured: z.boolean().default(false),
       order: z.number().default(0),
       instagram: z.string().optional(),
+      // Where the original is right now, if not at the Sausalito studio (e.g. "Prague").
+      location: z.string().optional(),
+      // Enquiries for this work go here instead of site.email (e.g. the gallery holding it).
+      enquiryEmail: z.string().email().optional(),
     }),
 });
 

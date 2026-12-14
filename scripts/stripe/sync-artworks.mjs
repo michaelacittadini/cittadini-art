@@ -55,7 +55,7 @@ async function shippingPrice(amount) {
   return (shipPriceCache[amount] = prod.default_price);
 }
 for (const w of works) {
-  const sellable = w.status === 'available' && typeof w.price === 'number' && w.price > 0 && w.price <= MAX_ONLINE_PRICE;
+  const sellable = w.status === 'available' && !w.enquiryEmail && typeof w.price === 'number' && w.price > 0 && w.price <= MAX_ONLINE_PRICE;
   const cents = sellable ? Math.round(w.price * 100) : 0;
   if (DRY) { if (sellable) console.log(`would sell ${w.slug} $${w.price}`); continue; }
   let product = await findProduct(w.slug);
