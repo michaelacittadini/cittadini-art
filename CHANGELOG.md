@@ -12,6 +12,7 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 
 ## [Unreleased]
 
+## [v0.7.19] - 2026-12-14
 ### Added
 - Moonpull (Interference, 2026, 38 × 45 in, $3,500), in Prague; Enquire emails Tomáš Zapletal.
 
