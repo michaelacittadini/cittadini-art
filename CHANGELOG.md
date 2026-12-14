@@ -12,6 +12,7 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 
 ## [Unreleased]
 
+## [v0.7.18] - 2026-12-14
 ### Changed
 - The 8 paintings now in Prague (Aperture of Becoming, Undertow, The Weight of Silence, Overtone, Deep Reverberation, Soft Undertow, Soft Vibration, Superposition): the Enquire button emails Tomáš Zapletal (tom@cermakeisenkraft.com), and the page says the painting is in Prague instead of offering Sausalito studio pickup. New optional artwork fields `location` and `enquiryEmail`; the Stripe sync never makes a Buy link for a work with `enquiryEmail`.
 - Stripe scripts (server tooling, no change to the site): read the Stripe key from 1Password through op-misha when it is not in the environment. The key no longer lives in the server's .env file.
