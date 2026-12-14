@@ -11,6 +11,7 @@ price: 7500
 images: ["./aperture-of-becoming-1.jpg", "./interior-1.jpg", "./interior-2.jpg", "./interior-3.jpg"]
 order: 107
 location: "Prague"
+gallery: "Čermák Eisenkraft Gallery"
 enquiryEmail: "tom@cermakeisenkraft.com"
 ---
 

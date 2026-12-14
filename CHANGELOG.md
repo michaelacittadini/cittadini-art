@@ -12,6 +12,12 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 
 ## [Unreleased]
 
+### Added
+- Moonpull (Interference, 2026, 38 × 45 in, $3,500), in Prague; Enquire emails Tomáš Zapletal.
+
+### Changed
+- Prague paintings now name the gallery: "currently in Prague at Čermák Eisenkraft Gallery".
+
 ## [v0.7.18] - 2026-12-14
 ### Changed
 - The 8 paintings now in Prague (Aperture of Becoming, Undertow, The Weight of Silence, Overtone, Deep Reverberation, Soft Undertow, Soft Vibration, Superposition): the Enquire button emails Tomáš Zapletal (tom@cermakeisenkraft.com), and the page says the painting is in Prague instead of offering Sausalito studio pickup. New optional artwork fields `location` and `enquiryEmail`; the Stripe sync never makes a Buy link for a work with `enquiryEmail`.

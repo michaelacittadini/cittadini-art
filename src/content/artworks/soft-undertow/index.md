@@ -13,6 +13,7 @@ imageCaptions: ["Artwork", "Interior mockup", "Interior mockup", "Interior mocku
 featured: true
 order: 118
 location: "Prague"
+gallery: "Čermák Eisenkraft Gallery"
 enquiryEmail: "tom@cermakeisenkraft.com"
 ---
 

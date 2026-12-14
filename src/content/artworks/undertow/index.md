@@ -13,6 +13,7 @@ imageCaptions: ["Artwork", "Interior mockup", "Interior mockup", "Interior mocku
 order: 114
 instagram: "https://www.instagram.com/reel/DYgI22YhBBJ/"
 location: "Prague"
+gallery: "Čermák Eisenkraft Gallery"
 enquiryEmail: "tom@cermakeisenkraft.com"
 ---
 

@@ -24,6 +24,8 @@ const artworks = defineCollection({
       instagram: z.string().optional(),
       // Where the original is right now, if not at the Sausalito studio (e.g. "Prague").
       location: z.string().optional(),
+      // Gallery holding the work there (shown on the artwork page).
+      gallery: z.string().optional(),
       // Enquiries for this work go here instead of site.email (e.g. the gallery holding it).
       enquiryEmail: z.string().email().optional(),
     }),

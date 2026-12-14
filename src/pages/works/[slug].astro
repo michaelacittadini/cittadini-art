@@ -49,7 +49,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'VisualArtwork', name: d
       {d.status === 'available' && (buy
         ? <p class="ship-note">{pickup ? <>Choose shipping or studio pickup after you click Buy. For shipping outside the US, please <a href={`mailto:${site.email}?subject=${subject}`}>enquire</a>.</> : <>Insured, professionally packed shipping within the US: {d.price && d.price <= 500 ? '$100' : '$150'}, added at checkout with California sales tax where it applies. For studio pickup in Sausalito or shipping outside the US, please <a href={`mailto:${site.email}?subject=${subject}`}>enquire</a>.</>}</p>
         : d.location
-          ? <p class="ship-note">This painting is currently in {d.location}. Viewing and shipping are arranged when you enquire.</p>
+          ? <p class="ship-note">This painting is currently in {d.location}{d.gallery ? <> at {d.gallery}</> : ''}. Viewing and shipping are arranged when you enquire.</p>
           : <p class="ship-note">Free pickup at the studio in Sausalito. Shipping is quoted individually when you enquire: insured, professionally packed, worldwide.</p>)}
       {d.instagram && <p><a href={d.instagram} rel="noopener">See on Instagram</a></p>}
       <nav aria-label="More works" class="meta">

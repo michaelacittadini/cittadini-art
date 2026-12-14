@@ -12,6 +12,7 @@ images: ["./soft-vibration-1.jpg", "./interior-sideboard.jpg", "./interior-livin
 imageCaptions: ["Artwork", "Interior mockup — sideboard", "Interior mockup — living room", "Interior mockup — bedroom", "Interior mockup — entry", "Interior mockup — dining room"]
 order: 120
 location: "Prague"
+gallery: "Čermák Eisenkraft Gallery"
 enquiryEmail: "tom@cermakeisenkraft.com"
 ---
 
