@@ -2,10 +2,15 @@
 // (on oc-misha: ~/.openclaw/.env). Never commit keys. Restricted keys (rk_...) are preferred.
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
+import { execFileSync } from 'node:child_process';
 function envFileKey() { // fallback: STRIPE_API_KEY=... line in ~/.openclaw/.env (not in git)
   try { const m = readFileSync(homedir() + '/.openclaw/.env', 'utf8').match(/^STRIPE_API_KEY=(.*)$/m); return m ? m[1].trim().replace(/^['"]|['"]$/g, '') : ''; } catch { return ''; }
 }
-export const key = process.env.STRIPE_API_KEY || envFileKey();
+function opKey() { // fallback 2: Misha's 1Password (vault Mr Klepitko) via op-misha, same source as workspace/scripts/stripe-qbo-sync.py.
+  // Added 2026-12-14 when STRIPE_API_KEY was removed from ~/.openclaw/.env (per-connection keys).
+  try { const v = execFileSync('op-misha', ['item', 'get', 'Stripe-Misha-Restricted key (live)', '--vault', 'Mr Klepitko', '--fields', 'password', '--reveal'], { encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'ignore'] }).trim(); return /^(rk|sk)_/.test(v) ? v : ''; } catch { return ''; }
+}
+export const key = process.env.STRIPE_API_KEY || envFileKey() || opKey();
 export const mode = key.includes('_live_') ? 'live' : key.includes('_test_') ? 'test' : 'none';
 
 function enc(obj, prefix = '', out = []) {
