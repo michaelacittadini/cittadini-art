@@ -12,6 +12,7 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 
 ## [Unreleased]
 
+## [v0.7.20] - 2026-12-15
 ### Fixed
 - Buy buttons: new Stripe links (with California sales tax, as before) after a sync without tax had switched the old links off on 2026-12-15.
 
