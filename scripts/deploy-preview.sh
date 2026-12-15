@@ -4,6 +4,7 @@
 # and this script is retired). Run from a clean checkout of main after the PR is merged.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+REPO=$(pwd)
 REMOTE_URL=$(git remote get-url origin)
 case "$REMOTE_URL" in *github.com/michaelacittadini/*) ;; *) echo "refusing: origin is not michaelacittadini ($REMOTE_URL)"; exit 1;; esac
 node scripts/check-version.mjs --release
@@ -19,3 +20,9 @@ git config user.name "Mr. Klepitko"; git config user.email "misha@cittadini.art"
 git add -A; git commit -qm "Publish $VERSION ($SHA) $(date -u +%Y-%m-%dT%H:%MZ)"
 git push -q -f "$REMOTE_URL" gh-pages
 echo "published $VERSION to gh-pages -> https://${PAGES_CNAME:-cittadini.art}"
+# Make-before-break (2026-12-15): only now that the new links are live, switch off the Stripe links the sync replaced.
+# retire-replaced.mjs checks each live page first and waits up to 7 min (the site-publish card allows 15 min in total) for GitHub Pages to update.
+cd "$REPO"
+if [ -f .stripe-retire.json ]; then
+  node scripts/stripe/retire-replaced.mjs --wait 420 || echo "warning: some old Stripe links are still active (site not updated yet or check failed); run: npm run stripe:retire"
+fi

@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Stripe retire queue (server state; old links kept active until the live site stops showing them)
+.stripe-retire.json

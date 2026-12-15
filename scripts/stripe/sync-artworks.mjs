@@ -3,12 +3,16 @@
 //   STRIPE_API_KEY=rk_test_... node scripts/stripe/sync-artworks.mjs [--dry-run] [--tax]
 // - Only works with status: available AND a price get a Payment Link (limit 1 completed sale: originals are unique).
 // - sold / nfs / no price -> existing link is deactivated and removed from the map.
-// - Price change -> new Price, old one archived, link recreated.
+// - Price change -> new Price and new link (the old Price is archived when its link is retired).
+// - Make-before-break (2026-12-15): a REPLACED link is never switched off here. It stays active and goes into the
+//   retire queue (.stripe-retire.json, not in git); `npm run publish` switches it off once the live page no longer
+//   shows it (scripts/stripe/retire-replaced.mjs). Sold / unlisted works are still switched off at once.
 // - --tax turns on Stripe Tax (automatic_tax) on links; only use once Misha's tax registrations exist in Stripe.
 // Products are matched by metadata.slug, so re-running is safe (idempotent).
 import fs from 'node:fs';
 import path from 'node:path';
 import { stripe, mode } from './lib.mjs';
+import { loadQueue, saveQueue, enqueue } from './retire-queue.mjs';
 
 const DRY = process.argv.includes('--dry-run');
 const TAX = process.argv.includes('--tax');
@@ -38,11 +42,23 @@ const works = fs.readdirSync(base).filter((d) => fs.existsSync(path.join(base, d
   .map((slug) => ({ slug, ...fm(fs.readFileSync(path.join(base, slug, 'index.md'), 'utf8')) }));
 const prev = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : { links: {} };
 const links = {};
+const queue = loadQueue();
+const queued = () => new Set(queue.map((q) => q.id));
+let replacedCount = 0;
 console.log(`mode=${mode} works=${works.length} dry=${DRY} tax=${TAX}`);
 
 async function findProduct(slug) {
   const r = await stripe('GET', '/products/search', { query: `metadata['slug']:'${slug}'`, limit: 1 });
   return r.data[0];
+}
+
+async function activeLinks() {
+  const all = []; let after;
+  for (;;) {
+    const r = await stripe('GET', '/payment_links', { active: true, limit: 100, ...(after ? { starting_after: after } : {}) });
+    all.push(...r.data); if (!r.has_more) break; after = r.data[r.data.length - 1].id;
+  }
+  return all;
 }
 
 const shipPriceCache = {};
@@ -61,8 +77,8 @@ for (const w of works) {
   let product = await findProduct(w.slug);
   if (!sellable) {
     if (product) {
-      const pl = await stripe('GET', '/payment_links', { active: true, limit: 100 });
-      for (const l of pl.data.filter((l) => l.metadata?.slug === w.slug)) await stripe('POST', `/payment_links/${l.id}`, { active: false });
+      for (const l of (await activeLinks()).filter((l) => l.metadata?.slug === w.slug)) await stripe('POST', `/payment_links/${l.id}`, { active: false });
+      for (let i = queue.length - 1; i >= 0; i--) if (queue[i].slug === w.slug) queue.splice(i, 1); // switched off already
       if (product.active && w.status === 'sold') await stripe('POST', `/products/${product.id}`, { active: false });
       console.log(`unlisted ${w.slug} (${w.status})`);
     }
@@ -75,16 +91,32 @@ for (const w of works) {
   product = await stripe('GET', `/products/${product.id}`);
   let priceId = product.default_price;
   const price = priceId ? await stripe('GET', `/prices/${priceId}`) : null;
-  let priceChanged = false;
+  let priceChanged = false; let oldPrice;
   if (!price || price.unit_amount !== cents) {
     const np = await stripe('POST', '/prices', { product: product.id, currency: 'usd', unit_amount: cents, tax_behavior: 'exclusive' });
     await stripe('POST', `/products/${product.id}`, { default_price: np.id });
-    if (price) await stripe('POST', `/prices/${price.id}`, { active: false });
     priceId = np.id; priceChanged = true;
   }
-  const existing = (await stripe('GET', '/payment_links', { active: true, limit: 100 })).data.find((l) => l.metadata?.slug === w.slug && l.metadata?.kind !== 'pickup');
+  const skip = queued();
+  const mine = (await activeLinks()).filter((l) => l.metadata?.slug === w.slug && l.metadata?.kind !== 'pickup' && !skip.has(l.id));
+  const existing = mine.find((l) => l.url === prev.links?.[w.slug]) || mine[0];
+  // Other active Buy links for this work (e.g. left by an interrupted run): keep them working until publish, then retire.
+  for (const l of mine) if (l !== existing && l.url !== prev.links?.[w.slug]) enqueue(queue, { id: l.id, url: l.url, slug: w.slug, kind: 'buy', why: 'duplicate', mode });
   let link = existing;
-  if (existing && (existing.metadata?.ship !== String(shippingCents(w)) || priceChanged || Boolean(existing.automatic_tax?.enabled) !== TAX)) { await stripe('POST', `/payment_links/${existing.id}`, { active: false }); link = null; }
+  const why = [];
+  if (existing) {
+    // Compare the price the link actually charges (retry-safe: the product's default may already be the new one).
+    const items = await stripe('GET', `/payment_links/${existing.id}/line_items`, { limit: 10 });
+    const linkPrice = items.data.map((x) => x.price).find((pr) => pr && (typeof pr.product === 'string' ? pr.product : pr.product?.id) === product.id)?.id;
+    if (existing.metadata?.ship !== String(shippingCents(w))) why.push('shipping');
+    if (priceChanged || (linkPrice && linkPrice !== priceId)) { why.push('price'); if (linkPrice && linkPrice !== priceId) oldPrice = linkPrice; }
+    if (Boolean(existing.automatic_tax?.enabled) !== TAX) why.push(TAX ? 'tax on' : 'tax off');
+  }
+  if (why.length) {
+    enqueue(queue, { id: existing.id, url: existing.url, slug: w.slug, kind: 'buy', why: why.join('+'), oldPrice, mode });
+    replacedCount++; link = null;
+    console.log(`${w.slug}: replacing link (${why.join('+')}); old link stays active until the site is republished`);
+  }
   if (!link) {
     link = await stripe('POST', '/payment_links', {
       line_items: { 0: { price: priceId, quantity: 1 }, 1: { price: await shippingPrice(shippingCents(w)), quantity: 1 } },
@@ -100,6 +132,8 @@ for (const w of works) {
   console.log(`${w.slug}: $${w.price} -> ${link.url}`);
 }
 if (!DRY) {
+  saveQueue(queue);
+  if (queue.length) console.log(`retire queue: ${queue.length} old link(s) still active (${replacedCount} added now). Commit + release + \`npm run publish\`; publish switches them off once the live site no longer shows them.`);
   fs.writeFileSync(out, JSON.stringify({ mode, updated: new Date().toISOString(), links, pickup: Object.fromEntries(Object.entries(prev.pickup || {}).filter(([k]) => links[k])) }, null, 2) + '\n');
   console.log(`wrote ${out} (${Object.keys(links).length} links, previously ${Object.keys(prev.links || {}).length})`);
 }
