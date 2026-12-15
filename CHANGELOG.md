@@ -12,6 +12,9 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 
 ## [Unreleased]
 
+### Fixed
+- Buy buttons: new Stripe links (with California sales tax, as before) after a sync without tax had switched the old links off on 2026-12-15.
+
 ## [v0.7.19] - 2026-12-14
 ### Added
 - Moonpull (Interference, 2026, 38 × 45 in, $3,500), in Prague; Enquire emails Tomáš Zapletal.
