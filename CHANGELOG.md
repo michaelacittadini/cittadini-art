@@ -11,6 +11,8 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 - **MAJOR** (v0.x → v1.0.0): Misha approves the site as her official launch; later, a redesign or a change that breaks links.
 
 ## [Unreleased]
+### Changed
+- Stripe scripts (server tooling, no change to the site): a Buy or pickup link that a sync replaces now stays active until the site is republished; `npm run publish` switches the old link off only after the live page shows the new one (new `npm run stripe:retire`). Prevents a repeat of the 15 Dec outage, when replaced Buy buttons went dead before the new links were live.
 
 ## [v0.7.20] - 2026-12-15
 ### Fixed

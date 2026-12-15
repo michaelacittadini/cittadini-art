@@ -7,8 +7,11 @@
 //   node --env-file=/home/openclaw/.openclaw/.env scripts/stripe/sync-pickup-links.mjs [--dry-run]
 // Run after sync-artworks.mjs. Idempotent. Also: if either link of a work has sold, the other is
 // deactivated (prevents selling the same original twice) and the slug is reported as SOLD.
+// Make-before-break (2026-12-15): a pickup link replaced after a price change stays active and goes into the retire
+// queue (.stripe-retire.json); `npm run publish` switches it off once the live site shows the new link.
 import fs from 'node:fs';
 import { stripe, mode } from './lib.mjs';
+import { loadQueue, saveQueue, enqueue } from './retire-queue.mjs';
 
 const DRY = process.argv.includes('--dry-run');
 const RATE = 0.0925;
@@ -18,6 +21,7 @@ const data = JSON.parse(fs.readFileSync(out, 'utf8'));
 const online = data.links || {};
 const pickup = {};
 const sold = [];
+const queue = loadQueue();
 
 const all = [];
 for (let starting_after; ;) {
@@ -36,7 +40,10 @@ for (const [slug, ls] of Object.entries(bySlug)) {
   const soldLink = ls.find((l) => sessionsUsed(l) > 0);
   if (!soldLink) continue;
   const others = ls.filter((l) => l !== soldLink && l.active);
-  if (online[slug] || others.length) { sold.push(slug); for (const l of others) await deactivate(l); }
+  if (online[slug] || others.length) {
+    sold.push(slug); for (const l of others) await deactivate(l);
+    if (!DRY) for (let i = queue.length - 1; i >= 0; i--) if (queue[i].slug === slug) queue.splice(i, 1); // switched off already
+  }
 }
 
 console.log(`mode=${mode} online=${Object.keys(online).length} dry=${DRY}`);
@@ -47,8 +54,10 @@ for (const slug of Object.keys(online)) {
   const base = await stripe('GET', `/prices/${product.default_price}`);
   const gross = Math.round(base.unit_amount * (1 + RATE));
   const mine = (bySlug[slug] || []).filter((l) => l.metadata?.kind === 'pickup' && l.active);
-  const keep = mine.find((l) => l.metadata?.gross === String(gross));
-  for (const l of mine) if (l !== keep) await deactivate(l);
+  const skip = new Set(queue.map((q) => q.id));
+  const ok = mine.filter((l) => l.metadata?.gross === String(gross) && !skip.has(l.id));
+  const keep = ok.find((l) => l.url === data.pickup?.[slug]) || ok[0];
+  for (const l of mine) if (l !== keep && !DRY) enqueue(queue, { id: l.id, url: l.url, slug, kind: 'pickup', why: l.metadata?.gross === String(gross) ? 'duplicate' : 'price', mode });
   if (keep) { pickup[slug] = keep.url; continue; }
   if (DRY) { console.log(`would create pickup ${slug} $${(gross / 100).toFixed(2)}`); continue; }
   const prices = await stripe('GET', '/prices', { product: product.id, active: true, limit: 100 });
@@ -72,6 +81,8 @@ for (const slug of Object.keys(online)) {
 }
 if (sold.length) console.log('SOLD (mark status: sold, then run sync-artworks):', sold.join(', '));
 if (!DRY) {
+  saveQueue(queue);
+  if (queue.length) console.log(`retire queue: ${queue.length} old link(s) stay active until \`npm run publish\` switches them off`);
   data.pickup = pickup;
   fs.writeFileSync(out, JSON.stringify(data, null, 2) + '\n');
   console.log(`wrote ${out} (${Object.keys(pickup).length} pickup links)`);

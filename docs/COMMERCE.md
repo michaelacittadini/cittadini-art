@@ -7,7 +7,8 @@ All accounts are Misha's own. Secrets never go in this repo.
 - The site is static and never needs the key: Payment Links are public URLs. `npm run stripe:sync` creates/updates one Product + Price + Payment Link per artwork with `status: available` and a `price`, limited to one completed sale (originals are unique), collects shipping address and phone, redirects to /thanks/. It writes the public URLs to `src/data/stripe-links.json`; artwork pages then show **Buy original** instead of **Enquire**.
 - Only `mode: live` links appear on the production site. Test-mode links show only in a build with PUBLIC_STRIPE_TEST=1.
 - Mark a work `status: sold` (or remove the price) and re-run sync: its link is deactivated and the button reverts to Enquire. A completed Stripe sale also stops the link automatically (limit 1); then set `status: sold` and sync + publish.
-- Price change: edit `price`, re-run sync (new Price, old archived, new link).
+- Price change: edit `price`, re-run sync (new Price + new link), commit, release, publish.
+- **Replaced links never go dead before the site is republished (make-before-break, 2026-12-15).** When a sync replaces a link (price, shipping or tax change), the old link stays active and is listed in `.stripe-retire.json` (server state, not in git). `npm run publish` then checks each live page and switches the old link off (and archives its old Price) only once the page shows the new one; it waits up to 7 minutes for GitHub Pages. If that times out, run `npm run stripe:retire` later. Sold or unlisted works are still switched off at once. While both links are active, the old one is reachable only from the not-yet-updated live page; a sale on either link is caught by `sync-pickup-links.mjs`, which switches off the other links of a sold work.
 
 ```sh
 # test first, always
@@ -15,7 +16,7 @@ STRIPE_API_KEY=$(op-misha read "op://Mr Klepitko/Stripe - Misha - restricted key
 PUBLIC_STRIPE_TEST=1 npm run build && npm run preview   # click Buy, pay with 4242 4242 4242 4242, check /thanks/ + Stripe test dashboard
 # then live
 STRIPE_API_KEY=$(op-misha read "op://Mr Klepitko/Stripe - Misha - restricted key (live)/credential") npm run stripe:sync
-git add src/data/stripe-links.json && git commit -m "Stripe links" && npm run publish
+git add src/data/stripe-links.json && git commit -m "Stripe links" && npm run publish   # publish also retires replaced links
 ```
 
 ## Stripe — commissions (Invoices with deposit)

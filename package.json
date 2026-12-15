@@ -15,6 +15,7 @@
     "deploy:preview": "bash scripts/deploy-preview.sh",
     "publish": "bash scripts/deploy-preview.sh",
     "stripe:sync": "node scripts/stripe/sync-artworks.mjs",
+    "stripe:retire": "node scripts/stripe/retire-replaced.mjs",
     "stripe:invoice": "node scripts/stripe/commission-invoice.mjs",
     "check:version": "node scripts/check-version.mjs",
     "release": "bash scripts/release.sh"
