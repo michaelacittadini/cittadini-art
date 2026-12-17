@@ -2,7 +2,7 @@
 title: "Tidal Frequency "
 year: 2026
 medium: "Acrylic, Ink, Spray Paint on Canvas"
-dimensions: "39.4 × 39.4 × 0.8 in"
+dimensions: "39.4 × 39.4 × 0.4 in (100 × 100 × 1 cm)"
 widthIn: 39.4
 heightIn: 39.4
 series: "Resonance"
