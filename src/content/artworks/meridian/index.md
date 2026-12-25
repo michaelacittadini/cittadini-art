@@ -6,7 +6,7 @@ dimensions: "12 × 12 in"
 widthIn: 12
 heightIn: 12
 series: "The Hours"
-status: available
+status: sold
 order: 57
 price: 495
 images: ["./meridian-1.jpg"]
