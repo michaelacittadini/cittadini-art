@@ -11,6 +11,8 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 - **MAJOR** (v0.x → v1.0.0): Misha approves the site as her official launch; later, a redesign or a change that breaks links.
 
 ## [Unreleased]
+### Changed
+- Fragment of a Wing (Fragments) and Etesian (Trade Winds): marked as sold (Misha, 2026-12-25).
 
 ## [v0.7.22] - 2026-12-25
 ### Changed
