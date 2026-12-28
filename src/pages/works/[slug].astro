@@ -35,7 +35,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'VisualArtwork', name: d
       </dl>
       <div class="prose"><Content /></div>
       <div class="buy-row">
-        {d.status === 'available' && buy && pickup
+        {d.status === 'sold'
+          ? <p class="sold-label">Sold</p>
+          : d.status === 'available' && buy && pickup
           ? <details class="buy">
               <summary class="btn primary">Buy original</summary>
               <span class="buy-options">

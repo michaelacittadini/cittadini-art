@@ -196,3 +196,7 @@ details.buy > summary::-webkit-details-marker { display: none; }
 .buy-option:hover, .buy-option:focus-visible { border-color: var(--flame); background: var(--flame); color: #fff; }
 .buy-option:hover span, .buy-option:focus-visible span { opacity: 1; }
 
+/* Sold works (2026-12-28, Misha via Mr K): a plain Sold label in place of the Enquire button on the work's page, and a Sold badge on cards. */
+.card a { position: relative; display: block; }
+.sold-badge { position: absolute; top: .6rem; left: .6rem; z-index: 1; background: var(--fg); color: #fff; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .6rem; }
+.sold-label { display: inline-block; margin: 0; padding: .55rem 1.1rem; border: 1px solid var(--fg); color: var(--fg); font-size: .95rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
