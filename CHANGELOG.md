@@ -15,6 +15,7 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 - CV (PDF) replaced with the current resume, including the Prague gallery, the Art Squat interview and the 2027 SLATE show (Misha, 2026-12-28).
 - About: added Gallery (Čermák Eisenkraft, Prague), Press (Art Squat Magazine, Issue 13) and the two 2026 Honorable Mentions; sales line now 2023–2026.
 - Exhibitions: added SLATE Contemporary Off-Site, Oakland (Jan 5 – Apr 5, 2027).
+- Cape Doctor and Khamsin (Trade Winds): marked as sold (Misha, 2026-12-28).
 
 ## [v0.7.23] - 2026-12-25
 ### Changed
