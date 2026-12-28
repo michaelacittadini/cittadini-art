@@ -11,6 +11,8 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 - **MAJOR** (v0.x → v1.0.0): Misha approves the site as her official launch; later, a redesign or a change that breaks links.
 
 ## [Unreleased]
+
+## [v0.7.24] - 2026-12-28
 ### Changed
 - CV (PDF) replaced with the current resume, including the Prague gallery, the Art Squat interview and the 2027 SLATE show (Misha, 2026-12-28).
 - About: added Gallery (Čermák Eisenkraft, Prague), Press (Art Squat Magazine, Issue 13) and the two 2026 Honorable Mentions; sales line now 2023–2026.
