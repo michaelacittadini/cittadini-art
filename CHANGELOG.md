@@ -11,6 +11,9 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 - **MAJOR** (v0.x → v1.0.0): Misha approves the site as her official launch; later, a redesign or a change that breaks links.
 
 ## [Unreleased]
+### Changed
+- Palm Trees I, Palm Trees II and Wave of Blue I: price $500 → $495 (Misha, 2026-12-28).
+- Subjective Topographies I & II, The Memory of Light, Almost Visible, Still Point, Where Waves Meet and The Space Between: added "On view with SLATE in Oakland, Jan 5 – Apr 5, 2027" (Misha, 2026-12-28).
 
 ## [v0.7.25] - 2026-12-28
 ### Added

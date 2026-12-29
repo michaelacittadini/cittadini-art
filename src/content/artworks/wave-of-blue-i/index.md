@@ -6,7 +6,7 @@ dimensions: "24 × 18 in"
 widthIn: 24
 heightIn: 18
 status: available
-price: 500
+price: 495
 images: ["./wave-of-blue-i-1.jpg"]
 order: 21
 instagram: "https://www.instagram.com/p/DWm7h2hEl_d/"

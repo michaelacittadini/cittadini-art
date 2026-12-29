@@ -7,7 +7,7 @@ widthIn: 24
 heightIn: 18
 series: "Palm Trees"
 status: available
-price: 500
+price: 495
 images: ["./palm-trees-ii-1.jpg"]
 order: 18
 ---
