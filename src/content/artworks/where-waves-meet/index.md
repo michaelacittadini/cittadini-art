@@ -13,3 +13,5 @@ imageCaptions: ["Artwork", "Interior mockup — loft", "Interior mockup — gall
 ---
 
 Two currents cross and build something new where they overlap. Painted, cut and collaged on raw canvas, part of the Interference series.
+
+On view with SLATE in Oakland, Jan 5 – Apr 5, 2027.
