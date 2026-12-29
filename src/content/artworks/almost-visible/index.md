@@ -15,3 +15,5 @@ instagram: "https://www.instagram.com/p/De0O9xemQvu/"
 ---
 
 This work explores invisible wave structures: the frequencies of sound, light, water, and energy that shape our physical world but remain unseen. I work in acrylic, ink, and spray paint on canvas, building translucent, layered gestures that move between emergence and dissolution.
+
+On view with SLATE in Oakland, Jan 5 – Apr 5, 2027.

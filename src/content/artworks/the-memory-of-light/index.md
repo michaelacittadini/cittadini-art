@@ -13,3 +13,5 @@ order: 108
 ---
 
 Layers of thinned colour settle like light remembered rather than seen. Part of the Resonance series, about the wave structures beneath sound, light and water.
+
+On view with SLATE in Oakland, Jan 5 – Apr 5, 2027.
