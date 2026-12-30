@@ -5,11 +5,12 @@ medium: "Acrylic, Ink, Collage on Canvas "
 dimensions: "36 × 48 × 1.5 in"
 widthIn: 36
 heightIn: 48
+series: "Resonance"
 status: available
 price: 3500
 images: ["./black-wave-1.jpg", "./haggin-museum.jpg", "./album-interior-1.jpg", "./album-interior-2.jpg", "./album-interior-3.jpg"]
 imageCaptions: ["Artwork", "Misha with Black Wave at the Haggin Museum", "Interior mockup", "Interior mockup", "Interior mockup"]
-order: 8
+order: 103.5
 instagram: "https://www.instagram.com/reel/Ddb9RqSh-vG/"
 ---
 

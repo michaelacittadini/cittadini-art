@@ -11,6 +11,11 @@ script refuses to put anything live unless it is a tagged, pushed version. See d
 - **MAJOR** (v0.x → v1.0.0): Misha approves the site as her official launch; later, a redesign or a change that breaks links.
 
 ## [Unreleased]
+### Changed
+- Black Wave: added to the Resonance series, before Tidal Frequency (Misha, 2026-12-30).
+
+### Fixed
+- Soon Comes Night: size corrected to 45 × 96 in (width × height); now listed as stretched canvas (Misha, 2026-12-30).
 
 ## [v0.7.27] - 2026-12-29
 ### Fixed
